@@ -1,6 +1,6 @@
 import React from "react";
 
-export default ({ x, y, display }) => {
+export default ({ x, y, display, characters, onClick }) => {
   const top = `${y}%`;
   const left = `${x}%`;
 
@@ -14,9 +14,11 @@ export default ({ x, y, display }) => {
       }}
     >
       <ul>
-        <li>Waldo</li>
-        <li>Dog</li>
-        <li>Wizard</li>
+        {characters.map((char) => (
+          <li key={char.name} onClick={(e) => onClick(e)}>
+            {char.name}
+          </li>
+        ))}
       </ul>
     </div>
   );
