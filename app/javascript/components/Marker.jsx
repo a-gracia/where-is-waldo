@@ -10,12 +10,12 @@ export default ({ x, y }) => {
         position: "absolute",
         top: top,
         left: left,
-        color: "red",
+        width: "3vw",
+        height: "3vw",
+        border: "solid 5px red",
         fontSize: "xx-large",
         transform: "translate(-50%, -50%)",
       }}
-    >
-      X
-    </div>
+    ></div>
   );
 };

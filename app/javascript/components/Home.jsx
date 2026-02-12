@@ -12,7 +12,7 @@ export default () => {
   const handleMarker = (e) => {
     const normalizedX = (e.nativeEvent.offsetX / e.target.width) * 100;
     const normalizedY = (e.nativeEvent.offsetY / e.target.height) * 100;
-    console.log(`x: ${normalizedX}, y: ${normalizedY}`);
+
     if (checkDistances(normalizedX, normalizedY)) {
       setMarkers([...markers, { x: normalizedX, y: normalizedY }]);
     }
@@ -22,9 +22,9 @@ export default () => {
 
   return (
     <>
-      <h1>Where is Waldo?</h1>
-      <p>Time: 0:00:00</p>
       <div className="container">
+        <p className="title">Where is Waldo?</p>
+        <p className="timer">Time: 0:00:00</p>
         <Game handleMarker={handleMarker} />
         {markersDOM}
       </div>
