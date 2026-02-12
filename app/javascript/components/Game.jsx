@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function Game({ handleMarker }) {
+export default function Game({ handleMarker, handleDisplayMenu }) {
   return (
     <img
       className="game-image"
@@ -8,6 +8,7 @@ export default function Game({ handleMarker }) {
       alt=""
       onClick={(e) => {
         handleMarker(e);
+        handleDisplayMenu(e);
       }}
     />
   );
