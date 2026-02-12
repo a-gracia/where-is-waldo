@@ -35,6 +35,11 @@ body {
   font-size: xx-large;
 }
 
+.timer:hover,
+.title:hover {
+  display: none;
+}
+
 .title {
   left: 0;
 }

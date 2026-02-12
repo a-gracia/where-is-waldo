@@ -15,7 +15,7 @@ export default ({ x, y, display, characters, onClick }) => {
     >
       <ul>
         {characters.map((char) => (
-          <li key={char.name} onClick={(e) => onClick(e)}>
+          <li key={char.name} id={char.name} onClick={(e) => onClick(e)}>
             {char.name}
           </li>
         ))}

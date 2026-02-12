@@ -10,8 +10,8 @@ export default () => {
   const normalizedCoordsRef = useRef({ x: 0, y: 0 });
 
   const [characters, setCharacters] = useState([
-    { x: 61.89, y: 37.31, name: "Waldo" },
-    { x: 50, y: 50, name: "Dog" },
+    { x: 61.89, y: 37.31, name: "Waldo", image: "/waldo.webp" },
+    { x: 50, y: 50, name: "Woof", image: "/woof.webp" },
   ]);
 
   const [markers, setMarkers] = useState([]);
@@ -21,12 +21,19 @@ export default () => {
     display: false,
   });
 
-  const handleMarker = () => {
+  const handleMarker = (e) => {
     const normalizedX = normalizedCoordsRef.current.x;
     const normalizedY = normalizedCoordsRef.current.y;
+    const characterName = e.target.id;
+    const characterImage = characters.find(
+      (char) => char.name === characterName,
+    ).image;
 
-    if (checkDistances(characters, normalizedX, normalizedY)) {
-      setMarkers([...markers, { x: normalizedX, y: normalizedY }]);
+    if (checkDistances(characters, normalizedX, normalizedY, characterName)) {
+      setMarkers([
+        ...markers,
+        { x: normalizedX, y: normalizedY, image: characterImage },
+      ]);
     }
     toggleMenu();
   };
@@ -37,8 +44,6 @@ export default () => {
 
     normalizedCoordsRef.current.x = normalizedX;
     normalizedCoordsRef.current.y = normalizedY;
-
-    console.log(e.nativeEvent.offsetX);
 
     setDisplayMenu({
       ...displayMenu,
@@ -55,8 +60,8 @@ export default () => {
   return (
     <>
       <div className="container">
-        <p className="title">Where is Waldo?</p>
-        <p className="timer">Time: 0:00:00</p>
+        <div className="title">Where is Waldo?</div>
+        <div className="timer">Time: 0:00:00</div>
         <CharacterSelect
           {...displayMenu}
           characters={characters}
@@ -73,14 +78,14 @@ export default () => {
   );
 };
 
-function checkDistances(characters, normalizedX, normalizedY) {
+function checkDistances(characters, normalizedX, normalizedY, character) {
   // Dummy function to be replaced for API
 
   const nearCharacters = characters.filter((char) => {
     const distance =
       ((normalizedX - char.x) ** 2 + (normalizedY - char.y) ** 2) ** 0.5;
 
-    if (distance < MAX_DISTANCE) {
+    if (distance < MAX_DISTANCE && char.name === character) {
       return char;
     }
   });
