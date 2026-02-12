@@ -1,19 +1,52 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import Game from "./Game";
 
-export default () => (
-  <div className="vw-100 vh-100 primary-color d-flex align-items-center justify-content-center">
-    <div className="jumbotron jumbotron-fluid bg-transparent">
-      <div className="container secondary-color">
-        <h1 className="display-4">Food Recipes</h1>
-        <p className="lead">
-          A curated list of recipes for the best homemade meal and delicacies.
-        </p>
-        <hr className="my-4" />
-        <Link to="/recipes" className="btn btn-lg custom-button" role="button">
-          View Recipes
-        </Link>
+import Marker from "./Marker";
+
+const MAX_DISTANCE = 10;
+
+export default () => {
+  const [markers, setMarkers] = useState([]);
+
+  const handleMarker = (e) => {
+    const normalizedX = (e.nativeEvent.offsetX / e.target.width) * 100;
+    const normalizedY = (e.nativeEvent.offsetY / e.target.height) * 100;
+    console.log(`x: ${normalizedX}, y: ${normalizedY}`);
+    if (checkDistances(normalizedX, normalizedY)) {
+      setMarkers([...markers, { x: normalizedX, y: normalizedY }]);
+    }
+  };
+
+  const markersDOM = markers.map((marker) => <Marker {...marker} />);
+
+  return (
+    <>
+      <h1>Where is Waldo?</h1>
+      <p>Time: 0:00:00</p>
+      <div className="container">
+        <Game handleMarker={handleMarker} />
+        {markersDOM}
       </div>
-    </div>
-  </div>
-);
+    </>
+  );
+};
+
+function checkDistances(normalizedX, normalizedY) {
+  // Dummy function to be replaced for API
+  const characters = [
+    { x: 50, y: 50, name: "Waldo" },
+    { x: 25, y: 25, name: "Motas" },
+  ];
+
+  const nearCharacters = characters.filter((char) => {
+    const distance =
+      ((normalizedX - char.x) ** 2 + (normalizedY - char.y) ** 2) ** 0.5;
+
+    if (distance < MAX_DISTANCE) {
+      return char;
+    }
+  });
+
+  return nearCharacters.length > 0;
+}

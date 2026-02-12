@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useReducer, useState } from "react";
 import Routes from "../routes";
 
-export default (props) => <>{Routes}</>;
+export default (props) => {
+  return <>{Routes}</>;
+};

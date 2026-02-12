@@ -8,3 +8,19 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+* {
+  margin: 0;
+}
+
+.game-image {
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.container {
+  cursor: crosshair;
+  width: fit-content;
+  height: fit-content;
+  position: relative;
+}
