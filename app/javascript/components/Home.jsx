@@ -3,20 +3,21 @@ import Game from "./Game";
 import CharacterSelect from "./CharacterSelect";
 import Marker from "./Marker";
 import Timer from "./Timer";
+import WinDialog from "./WinDialog";
 
 const MAX_DISTANCE = 1;
 
 export default () => {
   const [foundCounter, setFoundCounter] = useState(0);
 
-  const normalizedCoordsRef = useRef({ x: 0, y: 0 });
+  const normalizedCoordsRef = useRef({});
 
   const [characters, setCharacters] = useState([
     { x: 61.89, y: 37.31, name: "Waldo", image: "/waldo.webp" },
     { x: 77.22, y: 40, name: "Wenda", image: "/wenda.webp" },
     { x: 10.72, y: 34.31, name: "Odlaw", image: "/odlaw.webp" },
     { x: 27.09, y: 35.22, name: "Wizard", image: "/wizard.webp" },
-    { x: 50, y: 50, name: "Woof", image: "/woof.webp" },
+    //{ x: 50, y: 50, name: "Woof", image: "/woof.webp" },
   ]);
 
   const [markers, setMarkers] = useState([]);
@@ -38,7 +39,12 @@ export default () => {
     if (checkDistances(characters, normalizedX, normalizedY, characterName)) {
       setMarkers([
         ...markers,
-        { x: normalizedX, y: normalizedY, image: characterImage },
+        {
+          x: normalizedX,
+          y: normalizedY,
+          image: characterImage,
+          name: characterName,
+        },
       ]);
       setFoundCounter((foundCounter) => foundCounter + 1);
     }
@@ -68,19 +74,23 @@ export default () => {
     <>
       <div className="container">
         <div className="title">Where is Waldo?</div>
-        <div className="foundCounter">Found: {foundCounter}/5</div>
+        <div className="foundCounter">
+          Found: {foundCounter}/{characters.length}
+        </div>
         <Timer />
+
+        <Game handleDisplayMenu={handleDisplayMenu} />
+
+        {markers.map((marker) => (
+          <Marker key={marker.name} {...marker} />
+        ))}
+
         <CharacterSelect
           {...displayMenu}
           characters={characters}
           onClick={handleMarker}
         />
-
-        <Game handleDisplayMenu={handleDisplayMenu} />
-
-        {markers.map((marker) => (
-          <Marker {...marker} />
-        ))}
+        {foundCounter === characters.length ? <WinDialog /> : null}
       </div>
     </>
   );
