@@ -1,8 +1,9 @@
 import React from "react";
 import { useState, useEffect } from "react";
+import { useGame } from "./GameContext";
 
 export default () => {
-  const [timer, setTimer] = useState(0);
+  const { timer, setTimer } = useGame();
 
   useEffect(() => {
     const key = setInterval(() => {

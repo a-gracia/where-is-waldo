@@ -33,6 +33,13 @@ export function GameProvider({ children }) {
     display: false,
   });
 
+  // State for timer
+  const [timer, setTimer] = useState(0);
+
+  // Reference for completion time
+
+  let completionTime = useRef();
+
   const handleMarker = (e) => {
     const normalizedX = normalizedCoordsRef.current.x;
     const normalizedY = normalizedCoordsRef.current.y;
@@ -52,6 +59,7 @@ export function GameProvider({ children }) {
         },
       ]);
       setFoundCounter((foundCounter) => foundCounter + 1);
+      completionTime.current = timer;
     }
     toggleMenu();
   };
@@ -84,6 +92,11 @@ export function GameProvider({ children }) {
         markers,
         handleMarker,
         displayMenu,
+        timer,
+        setTimer,
+        completionTime,
+        setFoundCounter,
+        setMarkers,
       }}
     >
       {children}
