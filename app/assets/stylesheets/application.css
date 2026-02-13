@@ -27,7 +27,8 @@ body {
 }
 
 .timer,
-.title {
+.title,
+.foundCounter {
   position: absolute;
   top: 0;
   padding: 10px;
@@ -36,7 +37,8 @@ body {
 }
 
 .timer:hover,
-.title:hover {
+.title:hover,
+.foundCounter:hover {
   display: none;
 }
 
@@ -46,6 +48,10 @@ body {
 
 .timer {
   right: 0;
+}
+
+.foundCounter {
+  left: 50%;
 }
 
 .game-image {
