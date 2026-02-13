@@ -8,6 +8,7 @@ export function useGame() {
 }
 
 export function GameProvider({ children }) {
+  // Define characters
   const [characters, setCharacters] = useState([
     { x: 61.89, y: 37.31, name: "Waldo", image: "/waldo.webp" },
     { x: 77.22, y: 40, name: "Wenda", image: "/wenda.webp" },
@@ -16,12 +17,16 @@ export function GameProvider({ children }) {
     //{ x: 50, y: 50, name: "Woof", image: "/woof.webp" },
   ]);
 
+  // Reference for normalized coordinates
   const normalizedCoordsRef = useRef({});
 
+  // Counter state for found characters
   const [foundCounter, setFoundCounter] = useState(0);
 
+  // Markers storage
   const [markers, setMarkers] = useState([]);
 
+  // Menu coordinates state
   const [displayMenu, setDisplayMenu] = useState({
     x: 0,
     y: 0,

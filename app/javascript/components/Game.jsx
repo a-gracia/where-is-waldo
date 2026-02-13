@@ -1,6 +1,9 @@
 import React from "react";
+import { useGame } from "./GameContext";
 
-export default function Game({ handleDisplayMenu }) {
+export default function Game() {
+  const { handleDisplayMenu } = useGame();
+
   return (
     <img
       className="game-image"

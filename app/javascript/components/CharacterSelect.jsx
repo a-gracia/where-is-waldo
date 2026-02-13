@@ -1,6 +1,12 @@
 import React from "react";
+import { useGame } from "./GameContext";
 
-export default ({ x, y, display, characters, onClick }) => {
+export default () => {
+  const { displayMenu, characters, handleMarker } = useGame();
+
+  const { x, y, display } = displayMenu;
+  const onClick = handleMarker;
+
   const top = `${y}%`;
   const left = `${x}%`;
 

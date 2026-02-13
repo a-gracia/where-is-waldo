@@ -4,39 +4,28 @@ import CharacterSelect from "./CharacterSelect";
 import Marker from "./Marker";
 import Timer from "./Timer";
 import WinDialog from "./WinDialog";
+import FoundCounter from "./FoundCounter";
+import Title from "./Title";
 import { useGame } from "./GameContext";
 
 export default () => {
-  let {
-    characters,
-    foundCounter,
-    handleDisplayMenu,
-    markers,
-    handleMarker,
-    displayMenu,
-  } = useGame();
+  let { markers } = useGame();
 
   return (
     <>
       <div className="container">
-        <div className="title">Where is Waldo?</div>
-        <div className="foundCounter">
-          Found: {foundCounter}/{characters.length}
-        </div>
+        <Title />
+        <FoundCounter />
         <Timer />
 
-        <Game handleDisplayMenu={handleDisplayMenu} />
+        <Game />
 
         {markers.map((marker) => (
           <Marker key={marker.name} {...marker} />
         ))}
 
-        <CharacterSelect
-          {...displayMenu}
-          characters={characters}
-          onClick={handleMarker}
-        />
-        {foundCounter === characters.length ? <WinDialog /> : null}
+        <CharacterSelect />
+        <WinDialog />
       </div>
     </>
   );
