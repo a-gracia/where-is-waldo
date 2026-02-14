@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useGame } from "./GameContext";
+import submitRecord from "../helpers/submitRecord";
 
 export default () => {
   let {
@@ -31,8 +32,12 @@ export default () => {
         {name}: {completionTime.current}
       </p>
       <button
-        onClick={() => {
-          console.log(`name: ${name}, time: ${completionTime}`);
+        onClick={async () => {
+          const submit = await submitRecord({
+            name: name,
+            time: completionTime.current,
+          });
+
           setTimer(0);
           setFoundCounter(0);
           setMarkers([]);

@@ -14,10 +14,21 @@ class HomepageController < ApplicationController
     x_coordinate = params[:x]
     y_coordinate = params[:y]
 
-    character = Map.first.characters.where(name: name).first
+    character = Map.first.characters.find_by(name: name)
 
-    distance = ((character.x_coordinate-x_coordinate)**2+(character.y_coordinate-y_coordinate)**2)**0.5
+    distance = Math.sqrt((character.x_coordinate-x_coordinate)**2+(character.y_coordinate-y_coordinate)**2)
 
     render json: { found: distance < max_distance, distance: distance }
+  end
+
+  def submit_record
+    record = Record.new(record_params)
+
+    render json: { result: record.save }
+  end
+
+  private
+  def record_params
+    params.expect(homepage: [ :name, :time ])
   end
 end
