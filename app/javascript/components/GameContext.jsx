@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useRef } from "react";
+import getCheck from "../helpers/getCheck";
 
 const MAX_DISTANCE = 1;
 const GameContext = createContext();
@@ -40,7 +41,7 @@ export function GameProvider({ children }) {
 
   let completionTime = useRef();
 
-  const handleMarker = (e) => {
+  const handleMarker = async (e) => {
     const normalizedX = normalizedCoordsRef.current.x;
     const normalizedY = normalizedCoordsRef.current.y;
     const characterName = e.target.id;
@@ -48,7 +49,13 @@ export function GameProvider({ children }) {
       (char) => char.name === characterName,
     ).image;
 
-    if (checkDistances(characters, normalizedX, normalizedY, characterName)) {
+    let checkResult = await getCheck({
+      x: normalizedX,
+      y: normalizedY,
+      name: characterName,
+    });
+
+    if (checkResult.found) {
       setMarkers([
         ...markers,
         {
@@ -102,19 +109,4 @@ export function GameProvider({ children }) {
       {children}
     </GameContext.Provider>
   );
-}
-
-function checkDistances(characters, normalizedX, normalizedY, character) {
-  // Dummy function to be replaced for API
-
-  const nearCharacters = characters.filter((char) => {
-    const distance =
-      ((normalizedX - char.x) ** 2 + (normalizedY - char.y) ** 2) ** 0.5;
-
-    if (distance < MAX_DISTANCE && char.name === character) {
-      return char;
-    }
-  });
-
-  return nearCharacters.length > 0;
 }

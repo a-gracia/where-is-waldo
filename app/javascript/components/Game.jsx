@@ -5,7 +5,7 @@ export default function Game() {
   const { handleDisplayMenu } = useGame();
 
   const { imageURL, error, loading } = getMap();
-  console.log(imageURL);
+
   if (loading) {
     return <div>Loading...</div>;
   }
